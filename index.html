@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#3c4a5e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="offON media" />
+  <meta name="description" content="We help local shops, clinics and businesses grow their digital presence — from Google Maps to WhatsApp and beyond." />
+  <title>offON media — Digital Growth Partner</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #3c4a5e;
+      --bg-surface: #45546a;
+      --bg-surface-elevated: #4e5f78;
+      --accent-orange: #ff6b00;
+      --accent-orange-hover: #e55f00;
+      --accent-green: #34d399;
+      --text-primary: #ffffff;
+      --text-secondary: #d1dae6;
+      --text-muted: #9fb0c7;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --shadow-soft: 0 12px 32px rgba(15, 23, 36, 0.25);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #47576e 0%, var(--bg-main) 55%);
+      line-height: 1.5;
+      padding-bottom: 110px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+    }
+
+    .logo-header-wrap {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .hero-logo-banner {
+      width: 100%;
+      background: var(--accent-orange);
+      border-radius: 34px;
+      padding: 22px 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 36, 0.28);
+      user-select: none;
+    }
+
+    .logo-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 0.9;
+    }
+
+    .logo-main-word {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .logo-main-word .off { color: #ffffff; }
+    .logo-main-word .on { color: #364356; }
+
+    .logo-sub-word {
+      font-size: 26px;
+      font-weight: 700;
+      color: #364356;
+      letter-spacing: -0.4px;
+      margin-top: 2px;
+      margin-right: 4px;
+    }
+
+    .install-btn {
+      display: none;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      align-items: center;
+      gap: 5px;
+      background: rgba(47, 59, 76, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .install-btn.visible { display: inline-flex; }
+
+    .hero { margin-bottom: 32px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--accent-orange); }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.28);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 6px;
+    }
+
+    .growth-section { margin-bottom: 40px; }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .analytics-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .card-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pill svg { color: var(--accent-green); }
+
+    .metrics-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metric-main .caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-main .value {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    .metric-main .trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-top: 6px;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 76px;
+    }
+
+    .bar {
+      width: 22px;
+      background: var(--accent-orange);
+      border-radius: 8px 8px 3px 3px;
+    }
+
+    .bar.b1 { height: 22%; opacity: 0.75; }
+    .bar.b2 { height: 55%; opacity: 0.9; }
+    .bar.b3 { height: 42%; opacity: 0.85; }
+    .bar.b4 { height: 100%; }
+
+    .stat-rows {
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .stat-row .name { color: var(--text-secondary); }
+    .stat-row .num { font-weight: 700; font-size: 16px; }
+    .stat-row .num .up { color: var(--accent-green); font-size: 13px; }
+
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .presence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .presence-badge strong { color: var(--accent-orange); }
+
+    .live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--accent-green);
+      text-transform: uppercase;
+    }
+
+    .live-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .services-section { margin-bottom: 40px; }
+    .section-header { margin-bottom: 22px; }
+
+    .section-header .tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 span { color: var(--accent-orange); }
+    .section-header p { font-size: 14px; color: var(--text-secondary); }
+
+    .service-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.14);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.14);
+    }
+
+    .service-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .service-card p { font-size: 14px; color: var(--text-secondary); }
+
+    .portal-card {
+      background: linear-gradient(145deg, var(--bg-surface-elevated), var(--bg-surface));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 32px;
+    }
+
+    .portal-card .tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 10px;
+    }
+
+    .portal-card h2 { font-size: 30px; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .portal-card h2 span { color: var(--accent-orange); }
+    .portal-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 22px; }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .contact-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-strip h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .contact-strip p { font-size: 12px; color: var(--text-muted); }
+    .contact-actions { display: flex; gap: 8px; }
+
+    .icon-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 107, 0, 0.16);
+      color: var(--accent-orange);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      background: var(--accent-orange);
+      padding: 10px 18px 11px;
+      border-radius: 18px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 0.9;
+      box-shadow: 0 8px 20px rgba(15, 23, 36, 0.25);
+    }
+
+    .footer-logo .top {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .footer-logo .top .off { color: #ffffff; }
+    .footer-logo .top .on { color: #364356; }
+
+    .footer-logo .sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #364356;
+      margin-top: 2px;
+    }
+
+    .copyright { font-size: 12px; color: var(--text-muted); }
+
+    /* Morphing Floating Bottom Dock */
+    .dock-wrapper {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+    }
+
+    .morph-dock {
+      height: 60px;
+      width: 68px;
+      background: var(--accent-orange);
+      border-radius: 30px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: width 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.3s ease;
+    }
+
+    .morph-dock.expanded {
+      width: 256px;
+      padding: 0 14px;
+      justify-content: space-between;
+      cursor: default;
+    }
+
+    .dock-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .dock-hamburger span {
+      display: block;
+      width: 24px;
+      height: 3px;
+      background: #2f3b4c;
+      border-radius: 3px;
+    }
+
+    .morph-dock.expanded .dock-hamburger { display: none; }
+
+    .dock-nav {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-around;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.22s ease 0.08s, transform 0.25s ease 0.08s;
+    }
+
+    .morph-dock.expanded .dock-nav {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .dock-item {
+      background: transparent;
+      border: none;
+      color: #2f3b4c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 12px;
+      border-radius: 18px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .dock-item.active {
+      background: rgba(255, 255, 255, 0.26);
+      color: #1e293b;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 36, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .close-modal {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    .input-group input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .portal-msg { font-size: 12px; color: var(--accent-green); margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+
+  <main class="app-container" id="homeSection">
+    <div class="logo-header-wrap">
+      <header class="hero-logo-banner" aria-label="offON media">
+        <div class="logo-stack">
+          <div class="logo-main-word"><span class="off">off</span><span class="on">ON</span></div>
+          <div class="logo-sub-word">media</div>
+        </div>
+      </header>
+
+      <button id="installAppBtn" class="install-btn" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Install
+      </button>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span>DIGITAL GROWTH PARTNER</div>
+      <h1>Turn your business <span>ON.</span> Online</h1>
+      <p>We help local shops, clinics and businesses grow their digital presence — from Google Maps to WhatsApp and beyond.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" type="button" onclick="openPortalModal()">Open Client Portal →</button>
+        <a href="#servicesSection" class="btn-link">Explore services ↓</a>
+      </div>
+    </section>
+
+    <section class="growth-section">
+      <div class="section-kicker">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#facc15">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        Turning Offline Businesses ON.
+      </div>
+
+      <div class="analytics-card">
+        <div class="card-top-row">
+          <div class="card-label">YOUR BUSINESS GROWTH</div>
+          <div class="status-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+            Business is growing
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-main">
+            <div class="caption">Reach this month</div>
+            <div class="value">24.8K</div>
+            <div class="trend">↗ 18.6%</div>
+          </div>
+          <div class="mini-bars">
+            <div class="bar b1"></div>
+            <div class="bar b2"></div>
+            <div class="bar b3"></div>
+            <div class="bar b4"></div>
+          </div>
+        </div>
+
+        <div class="stat-rows">
+          <div class="stat-row">
+            <span class="name">New enquiries</span>
+            <span class="num">+126 <span class="up">↑</span></span>
+          </div>
+          <div class="stat-row">
+            <span class="name">Profile visits</span>
+            <span class="num">3,420</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="presence-badge"><span>●</span> Digital presence <strong>ON</strong></div>
+          <div class="live-tag">LIVE REPORT</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="servicesSection">
+      <div class="section-header">
+        <div class="tag">WHAT WE SWITCH ON</div>
+        <h2>Your business.<br><span>More visible.</span></h2>
+        <p>Practical digital services that help customers find you, contact you and choose you.</p>
+      </div>
+
+      <div class="service-list">
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <span class="service-num">01</span>
+          </div>
+          <h3>Google Maps Setup</h3>
+          <p>Get found locally with a well-managed business profile.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <span class="service-num">02</span>
+          </div>
+          <h3>WhatsApp Business</h3>
+          <p>Make it easy for customers to connect and enquire.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <span class="service-num">03</span>
+          </div>
+          <h3>Web & Digital Presence</h3>
+          <p>Build a clear, professional online home for your business.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="portal-card" id="portalSection">
+      <div class="tag">CLIENT GROWTH PORTAL</div>
+      <h2>Your progress,<br><span>in one place.</span></h2>
+      <p>Check your performance reports whenever you need them. Daily, weekly and monthly insights — made simple.</p>
+      <button class="btn-white" type="button" onclick="openPortalModal()">Client Login →</button>
+    </section>
+
+    <section class="contact-strip" id="contactSection">
+      <div>
+        <h4>Ready to switch ON?</h4>
+        <p>Talk directly with offON media team</p>
+      </div>
+      <div class="contact-actions">
+        <a href="tel:+918298202979" class="icon-circle-btn" aria-label="Call">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/8298202979" target="_blank" rel="noopener" class="icon-circle-btn" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-logo">
+        <div class="top"><span class="off">off</span><span class="on">ON</span></div>
+        <div class="sub">media</div>
+      </div>
+      <div class="copyright">© 2026 offON media</div>
+    </footer>
+  </main>
+
+  <!-- Morphing Floating Bottom Dock -->
+  <div class="dock-wrapper">
+    <nav class="morph-dock" id="morphDock" aria-label="App Navigation">
+      <div class="dock-hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="dock-nav">
+        <button class="dock-item active" type="button" data-target="homeSection" onclick="handleNav(event, 'homeSection')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9z"/></svg>
+          <span>Home</span>
+        </button>
+
+        <button class="dock-item" type="button" data-target="contactSection" onclick="handleNav(event, 'contactSection')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          <span>Contact</span>
+        </button>
+
+        <button class="dock-item" type="button" data-target="servicesSection" onclick="handleNav(event, 'servicesSection')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2.5H4zm0 4.8h16v2.5H4zm0 4.7h11V18H4z"/></svg>
+          <span>Services</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Client Portal Login Modal -->
+  <div class="modal-backdrop" id="portalModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Client Portal Login</h3>
+        <button class="close-modal" type="button" onclick="closePortalModal()">×</button>
+      </div>
+      <form onsubmit="handlePortalLogin(event)">
+        <div class="input-group">
+          <label for="clientId">Registered Phone Number</label>
+          <input type="tel" id="clientId" placeholder="e.g. 9876543210" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">View Live Report →</button>
+        <p class="portal-msg" id="portalFeedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCKpnrVA46VShu7KmXl6d9J_RbSZu5pz1_Uf2kHnv7njjDinblKspYaOnJcAdJ4_-6pA/exec';
+
+    /* 1. Morphing Bottom Dock */
+    const morphDock = document.getElementById('morphDock');
+
+    morphDock.addEventListener('click', () => {
+      if (!morphDock.classList.contains('expanded')) {
+        morphDock.classList.add('expanded');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!morphDock.contains(e.target)) {
+        morphDock.classList.remove('expanded');
+      }
+    });
+
+    function handleNav(e, sectionId) {
+      e.stopPropagation();
+      document.querySelectorAll('.dock-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+      const targetEl = document.getElementById(sectionId);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => morphDock.classList.remove('expanded'), 260);
+    }
+
+    /* 2. Client Portal Modal */
+    const portalModal = document.getElementById('portalModal');
+
+    function openPortalModal() {
+      portalModal.classList.add('open');
+    }
+
+    function closePortalModal() {
+      portalModal.classList.remove('open');
+      document.getElementById('portalFeedback').style.display = 'none';
+    }
+
+    portalModal.addEventListener('click', (e) => {
+      if (e.target === portalModal) closePortalModal();
+    });
+
+    function formatShortNum(val) {
+      const n = Number(String(val || 0).replace(/[^0-9.-]/g, '')) || 0;
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return n.toLocaleString('en-US');
+    }
+
+    function fetchJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'offon_cb_' + Date.now();
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('Request timed out'));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('Script load failed'));
+        };
+
+        script.src = `${url}&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function handlePortalLogin(e) {
+      e.preventDefault();
+
+      const rawInput = document.getElementById('clientId').value.trim();
+      const digitsOnly = rawInput.replace(/\D/g, '');
+      const phone10 = digitsOnly.length >= 10 ? digitsOnly.slice(-10) : digitsOnly;
+      const feedbackEl = document.getElementById('portalFeedback');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+
+      if (phone10.length !== 10) {
+        feedbackEl.style.color = '#f87171';
+        feedbackEl.textContent = 'Please enter a valid 10-digit phone number.';
+        feedbackEl.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Loading Report...';
+      feedbackEl.style.display = 'none';
+
+      try {
+        // Matches your deployed doGet(e) JSONP Apps Script
+        const data = await fetchJsonp(`${SCRIPT_URL}?phone=${encodeURIComponent(phone10)}`);
+
+        if (data && data.found && data.reports) {
+          const cur = (data.reports.monthly && data.reports.monthly.current) ||
+                      (data.reports.daily && data.reports.daily.current) || {};
+          const prev = (data.reports.monthly && data.reports.monthly.previous) ||
+                       (data.reports.daily && data.reports.daily.previous) || {};
+
+          document.querySelector('.card-label').textContent =
+            `${(data.clientName || 'CLIENT REPORT').toUpperCase()}${cur.label ? ' • ' + cur.label : ''}`;
+          document.querySelector('.metric-main .value').textContent = formatShortNum(cur.reach);
+
+          let growthText = '18.6%';
+          if (prev.reach > 0 && cur.reach >= 0) {
+            const pct = (((cur.reach - prev.reach) / prev.reach) * 100).toFixed(1);
+            growthText = `${pct >= 0 ? pct : Math.abs(pct)}%`;
+          }
+          document.querySelector('.metric-main .trend').textContent = `↗ ${growthText}`;
+
+          const statNums = document.querySelectorAll('.stat-row .num');
+          if (statNums[0]) statNums[0].innerHTML = `+${cur.enquiries || 0} <span class="up">↑</span>`;
+          if (statNums[1]) statNums[1].textContent = (cur.profile_visits || 0).toLocaleString('en-US');
+
+          closePortalModal();
+          document.querySelector('.growth-section').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          feedbackEl.style.color = '#f87171';
+          feedbackEl.textContent = (data && data.error) || 'No client found for this phone number.';
+          feedbackEl.style.display = 'block';
+        }
+      } catch (err) {
+        feedbackEl.style.color = '#f87171';
+        feedbackEl.textContent = 'Connection error. Please try again.';
+        feedbackEl.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'View Live Report →';
+      }
+    }
+
+    /* 3. PWA Service Worker & Install Prompt */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('SW registration failed:', err);
+        });
+      });
+    }
+
+    /* 4. Smart PWA Install Behaviour
+       - Hide install UI inside the installed app.
+       - Show the install control in a normal browser only when the app is not detected.
+       - Use the native browser prompt when available; otherwise show platform instructions. */
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installAppBtn');
+    const standaloneQuery = window.matchMedia('(display-mode: standalone)');
+
+    function isRunningAsInstalledApp() {
+      return standaloneQuery.matches || window.navigator.standalone === true;
+    }
+
+    function hideInstallControl() {
+      installBtn.classList.remove('visible');
+      installBtn.style.display = 'none';
+    }
+
+    function showInstallControl() {
+      if (isRunningAsInstalledApp()) {
+        hideInstallControl();
+        return;
+      }
+      installBtn.style.display = 'inline-flex';
+      installBtn.classList.add('visible');
+    }
+
+    // Best-effort detection for browsers that support installed-related-app checks.
+    async function checkIfAlreadyInstalled() {
+      if (isRunningAsInstalledApp()) return true;
+      if (typeof navigator.getInstalledRelatedApps === 'function') {
+        try {
+          const installedApps = await navigator.getInstalledRelatedApps();
+          if (installedApps && installedApps.length > 0) return true;
+        } catch (error) {
+          console.info('Installed-app detection is not available in this browser.');
+        }
+      }
+      return false;
+    }
+
+    checkIfAlreadyInstalled().then((installed) => {
+      if (installed) hideInstallControl();
+      else showInstallControl();
+    });
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      if (isRunningAsInstalledApp()) return;
+      event.preventDefault();
+      deferredPrompt = event;
+      showInstallControl();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      hideInstallControl();
+    });
+
+    // Keep the install control hidden if the browser switches into standalone mode.
+    standaloneQuery.addEventListener?.('change', (event) => {
+      if (event.matches) hideInstallControl();
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (isRunningAsInstalledApp()) {
+        hideInstallControl();
+        return;
+      }
+
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice && choice.outcome === 'accepted') hideInstallControl();
+        return;
+      }
+
+      // Manual installation guidance for browsers without a native install prompt.
+      const userAgent = navigator.userAgent.toLowerCase();
+      const isIOS = /iphone|ipad|ipod/.test(userAgent);
+      const isSamsung = /samsungbrowser/.test(userAgent);
+      if (isIOS) {
+        alert('To install offON media: tap the Share button in Safari, then choose “Add to Home Screen”.');
+      } else if (isSamsung) {
+        alert('To install offON media: open the browser menu (☰) and choose “Add page to” → “Home screen”.');
+      } else {
+        alert('To install offON media: open your browser menu (⋮) and choose “Install app” or “Add to Home screen”.');
+      }
+    });
+
+  </script>
+</body>
+</html>
